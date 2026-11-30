@@ -58,6 +58,7 @@ The project is organised into frontend pages, backend routes and database-relate
 
 6. Open `http://localhost:3000` in your browser.
 
+
 ## Project Status
 
 Developed as an academic project.
@@ -65,3 +66,34 @@ Developed as an academic project.
 ## Author
 
 Maria Ankitha Louis
+
+## Screenshots
+
+### Homepage
+![InternLink Homepage](screenshots/homepage.png)
+
+### Internship Listings
+![Internship Listings](screenshots/internships.png)
+
+### Skills Section
+![Skills](screenshots/skills.png)
+
+### Application Tracker
+![Application Tracker](screenshots/tracker.png)
+
+### HR Interface
+![HR Interface](screenshots/hr.png)
+
+### HR Dashboard
+![HR Dashboard](screenshots/hr_dashboard.png)
+
+### Admin Dashboard
+![Admin Dashboard 1](screenshots/admin_dashboard_1.png)
+
+![Admin Dashboard 2](screenshots/admin_dashboard_2.png)
+
+### Contact Us
+![Contact Us](screenshots/contact_us.png)
+
+### Footer
+![Footer](screenshots/footer.png)
