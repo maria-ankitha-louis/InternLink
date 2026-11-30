@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# System files
+.DS_Store
+*.log
+
+# User uploads
+public/uploads/
+
+# Local database and user data
+data/*.json

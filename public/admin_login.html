@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Login — InternLink</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<nav class="navbar">
+  <div class="nav-inner">
+    <!-- Brand/Logo -->
+    <div class="brand">
+      <span class="brand-mark">IL</span>
+      InternLink
+    </div>
+
+    <!-- Navigation Links -->
+  
+     
+    </ul>
+<div class="nav-actions">
+      <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode">
+        <svg id="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>
+      </button>
+      <button class="nav-toggle" id="nav-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+    <!-- Actions (Right side) -->
+    <div class="nav-actions">
+     
+      
+      <button class="btn btn-ghost btn-sm logout-btn">Go Back</button>
+    </div>
+  </div>
+</nav>
+
+<header class="container page-head" style="text-align:center;">
+  <span class="eyebrow" style="margin:0 auto 18px;display:inline-flex;">Restricted access</span>
+  <h1>Admin login</h1>
+  <p style="margin:10px auto 0;">This console is for InternLink staff only. Student accounts should use the regular Profile login.</p>
+</header>
+
+<main class="container auth-wrap">
+  <div class="auth-card">
+    <div class="banner-success" id="admin-login-error" style="background:#F4DED5;border-color:#E0AE9A;color:var(--danger);"></div>
+    <div class="banner-success" id="admin-login-success"></div>
+
+    <form id="form-admin-login" novalidate>
+      <div class="field">
+        <label for="ad-id">Admin ID or email</label>
+        <input type="text" id="ad-id" autocomplete="username">
+        <div class="error" id="aderr-id"></div>
+      </div>
+      <div class="field">
+        <label for="ad-password">Password</label>
+        <input type="password" id="ad-password" placeholder="••••••••" autocomplete="current-password">
+        <div class="error" id="aderr-password"></div>
+      </div>
+      <div class="field">
+        <label for="ad-code">Access code</label>
+        <input type="text" id="ad-code" placeholder="6-digit staff access code">
+        <div class="error" id="aderr-code"></div>
+      </div>
+      <button class="btn btn-primary btn-block" type="submit">Enter admin console</button>
+      <p class="form-note">Demo credentials — ID: <span class="mono">admin@internlink.edu</span>, password: <span class="mono">Admin@123</span>, code: <span class="mono">482913</span></p>
+    </form>
+  </div>
+</main>
+
+<footer id="site-footer">
+
+    <div class="footer-container">
+
+        <!-- LEFT COLUMN -->
+        <div class="footer-column">
+
+            <h3>ABOUT US</h3>
+
+            <p>
+                InternLink is a student-focused internship platform
+                designed to connect students with meaningful opportunities
+                and simplify their internship journey.
+            </p>
+
+            <div class="footer-navigation">
+
+                <a href="mission.html">
+                    🔗 Mission
+                </a>
+
+                <a href="vision.html">
+                    🔗 Vision
+                </a>
+
+                <a href="founders.html">
+                    🔗 About the Founders
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT COLUMN -->
+        <div class="footer-column">
+
+            <h3>CONTACT</h3>
+
+            <div class="contact-details">
+
+                <p>
+                    📞 +91 97390 55837
+                </p>
+
+                <p>
+                    📞 +91 96065 18092
+                </p>
+
+                <a href="contact.html">
+                    ✉️ Reach Out
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+        © 2026 InternLink. All rights reserved.
+    </div>
+
+</footer>
+<script src="/app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+    const form = document.getElementById('form-admin-login');
+
+    const errorBanner =
+        document.getElementById('admin-login-error');
+
+    const successBanner =
+        document.getElementById('admin-login-success');
+
+
+    function setState(input, errEl, ok, msg) {
+
+        input.classList.toggle('valid', ok);
+
+        input.classList.toggle(
+            'invalid',
+            !ok && input.value.length > 0
+        );
+
+        errEl.textContent =
+            (!ok && input.value.length > 0)
+                ? msg
+                : '';
+
+        return ok;
+    }
+
+
+    form.addEventListener('submit', async (e) => {
+
+        e.preventDefault();
+
+        errorBanner.classList.remove('show');
+        successBanner.classList.remove('show');
+
+
+        const id =
+            document.getElementById('ad-id');
+
+        const pw =
+            document.getElementById('ad-password');
+
+        const code =
+            document.getElementById('ad-code');
+
+
+        const okId = setState(
+            id,
+            document.getElementById('aderr-id'),
+            id.value.trim().length > 3,
+            'Enter your admin ID or email.'
+        );
+
+
+        const okPw = setState(
+            pw,
+            document.getElementById('aderr-password'),
+            pw.value.length >= 6,
+            'Password must be at least 6 characters.'
+        );
+
+
+        const okCode = setState(
+            code,
+            document.getElementById('aderr-code'),
+            /^\d{6}$/.test(code.value.trim()),
+            'Enter the 6-digit access code.'
+        );
+
+
+        if (!okId || !okPw || !okCode) {
+            return;
+        }
+
+
+        // Show that login request is being sent
+        console.log('🚀 Sending admin login request...');
+        console.log('Email:', id.value.trim());
+        console.log('Role: admin');
+
+
+        try {
+
+            const response = await fetch(
+                '/api/auth/login',
+                {
+                    method: 'POST',
+
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+
+                    body: JSON.stringify({
+                        email: id.value.trim(),
+                        password: pw.value,
+                        code: code.value.trim(),
+                        role: 'admin'
+                    })
+                }
+            );
+
+
+            const data = await response.json();
+
+
+            console.log(
+                '📥 Server response:',
+                data
+            );
+
+
+            if (!response.ok || !data.success) {
+
+                errorBanner.textContent =
+                    data.error ||
+                    'Admin login failed. Please check your credentials.';
+
+                errorBanner.classList.add('show');
+
+                return;
+            }
+
+
+            // ==========================================
+            // LOGIN SUCCESSFUL
+            // ==========================================
+
+            console.log('✅ ADMIN LOGIN SUCCESSFUL');
+
+            console.log(
+                '🔑 Token received:',
+                data.token
+            );
+
+
+            // Store JWT token for admin.html
+            if (data.token) {
+
+                localStorage.setItem(
+                    'il-token',
+                    data.token
+                );
+
+                sessionStorage.setItem(
+                    'il-token',
+                    data.token
+                );
+            }
+
+
+            // Keep admin session flag
+            sessionStorage.setItem(
+                'il-admin-session',
+                'true'
+            );
+
+
+            // Store admin information
+            localStorage.setItem(
+                'il-admin-email',
+                data.email || id.value.trim()
+            );
+
+
+            localStorage.setItem(
+                'il-admin-role',
+                'admin'
+            );
+
+
+            successBanner.textContent =
+                'Verified — redirecting to the admin console...';
+
+            successBanner.classList.add('show');
+
+
+            // Give browser a moment to save token
+            setTimeout(() => {
+
+                window.location.href =
+                    'admin.html';
+
+            }, 800);
+
+
+        } catch (error) {
+
+            console.error(
+                '❌ Admin login request failed:',
+                error
+            );
+
+
+            errorBanner.textContent =
+                'Unable to connect to the server. Make sure the InternLink server is running.';
+
+            errorBanner.classList.add('show');
+        }
+
+    });
+
+});
+</script>
+</body>
+</html>

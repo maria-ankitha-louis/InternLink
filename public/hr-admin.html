@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>HR Admin — InternLink</title>
+
+<link rel="stylesheet" href="/styles.css">
+
+<style>
+/* =========================
+   HR DASHBOARD EXTRA STYLES
+   ========================= */
+
+.hr-tabs {
+    display: flex;
+    gap: 8px;
+    margin: 18px 0;
+    flex-wrap: wrap;
+}
+
+.hr-tab {
+    border: 1px solid var(--border);
+    background: var(--bg-soft);
+    color: var(--text);
+    padding: 11px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.9rem;
+    transition: 0.2s ease;
+}
+
+.hr-tab:hover {
+    transform: translateY(-1px);
+    border-color: var(--text-muted);
+}
+
+.hr-tab.active {
+    background: var(--text);
+    color: var(--bg);
+    border-color: var(--text);
+}
+
+.hr-panel {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
+    margin-top: 15px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.field.full {
+    grid-column: 1 / -1;
+}
+
+.field label {
+    font-size: 0.84rem;
+    font-weight: 600;
+}
+
+.field input,
+.field select,
+.field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.9rem;
+}
+
+.field textarea {
+    resize: vertical;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+    outline: none;
+    border-color: var(--text-muted);
+}
+
+.posting-card {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 12px;
+}
+
+.posting-card h3 {
+    margin: 0 0 7px;
+}
+
+.posting-meta {
+    color: var(--text-muted);
+    font-size: 0.84rem;
+    margin: 5px 0;
+}
+
+.posting-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+}
+
+.status-pill {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    margin-right: 5px;
+}
+
+.status-active {
+    background: #dff7e7;
+    color: #176b37;
+}
+
+.status-closed {
+    background: #f1dede;
+    color: #8a2929;
+}
+
+.empty-state {
+    padding: 30px;
+    text-align: center;
+    color: var(--text-muted);
+}
+
+.applicant-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr auto;
+    gap: 12px;
+    align-items: center;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.86rem;
+}
+
+.applicant-row:last-child {
+    border-bottom: none;
+}
+
+.applicant-row select {
+    padding: 7px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+}
+
+.hr-info-banner {
+    padding: 11px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 18px;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+.success-message {
+    display: none;
+    padding: 12px 14px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    background: #dff7e7;
+    color: #176b37;
+}
+
+@media (max-width: 700px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .field.full {
+        grid-column: auto;
+    }
+
+    .applicant-row {
+        grid-template-columns: 1fr;
+        gap: 5px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ==================== NAVBAR ==================== -->
+
+<nav class="navbar">
+    <div class="nav-inner">
+
+        <div class="brand">
+            <span class="brand-mark">IL</span>
+            InternLink
+        </div>
+
+        <ul class="nav-links" id="nav-links">
+            <li><a href="#" class="active">Dashboard</a></li>
+           
+        </ul>
+
+        <div class="nav-actions">
+
+            <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode">
+                <svg id="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+                <svg id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>
+            </button>
+
+            <button class="nav-toggle" id="nav-toggle">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            </button>
+
+        </div>
+
+        <div class="nav-actions">
+            <button class="btn btn-ghost btn-sm" id="hr-nav-logout-btn">Log out</button>
+        </div>
+
+    </div>
+</nav>
+
+
+<!-- ==================== HEADER ==================== -->
+
+<header class="container page-head" id="hr-dashboard" style="padding-bottom:8px;">
+
+    <span class="eyebrow">HR / Recruiter console</span>
+
+    <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+        <h1>
+            Manage postings for
+            <span id="hr-company-name">your company</span>
+        </h1>
+    </div>
+
+    <p>
+        Post new openings, review who applied, and move candidates
+        through your hiring stages.
+    </p>
+
+</header>
+
+
+<!-- ==================== MAIN ==================== -->
+
+<main class="container" style="padding-bottom:60px;">
+
+    <!-- STATISTICS -->
+
+    <div class="stat-grid" style="margin-bottom:8px;">
+
+        <div class="stat-card">
+            <div class="stat-label">Active postings</div>
+            <div class="stat-value" id="hr-active-count">0</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-label">Total applicants</div>
+            <div class="stat-value" id="hr-applicant-count">0</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-label">In interview stage</div>
+            <div class="stat-value" id="hr-interview-count">0</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-label">Offers extended</div>
+            <div class="stat-value" id="hr-offer-count">0</div>
+        </div>
+
+    </div>
+
+
+    <!-- TABS -->
+
+    <div class="hr-tabs">
+        <button type="button" class="hr-tab active" data-tab="postings">My postings</button>
+        <button type="button" class="hr-tab" data-tab="new">Post a new internship</button>
+        <button type="button" class="hr-tab" data-tab="applicants">Applicants</button>
+    </div>
+
+
+    <!-- MY POSTINGS -->
+
+    <section id="tab-postings">
+        <div id="postings-list"></div>
+    </section>
+
+
+    <!-- NEW INTERNSHIP -->
+
+    <section id="tab-new" style="display:none;">
+
+        <div class="hr-panel">
+
+            <h2 style="margin-top:0;">Post a new internship</h2>
+
+            <p class="hr-info-banner" style="display:none">
+                Posting
+                <strong id="hr-info-company">new internship</strong>
+            </p>
+
+            <div id="success-message" class="success-message">
+                Internship posted successfully!
+            </div>
+
+            <form id="form-posting">
+
+                <div class="form-grid">
+
+                    <div class="field">
+                        <label for="p-role">Role title *</label>
+                        <input type="text" id="p-role" placeholder="e.g. Data Science Intern" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="p-location">Location *</label>
+                        <input type="text" id="p-location" placeholder="e.g. Bengaluru · Hybrid" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="p-hours">Hours per week *</label>
+                        <input type="text" id="p-hours" placeholder="e.g. 15–20 hrs/week" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="p-duration">Duration *</label>
+                        <input type="text" id="p-duration" placeholder="e.g. 3 months" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="p-pay">Pay per month *</label>
+                        <input type="text" id="p-pay" placeholder="e.g. ₹18,000" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="p-earliest-start">Earliest start time</label>
+                        <select id="p-earliest-start">
+                            <option value="">Any time</option>
+                            <option value="09:00:00">9:00 AM</option>
+                            <option value="10:00:00">10:00 AM</option>
+                            <option value="11:00:00">11:00 AM</option>
+                            <option value="12:00:00">12:00 PM</option>
+                            <option value="13:00:00">1:00 PM</option>
+                            <option value="14:00:00">2:00 PM</option>
+                            <option value="15:00:00">3:00 PM</option>
+                            <option value="16:00:00">4:00 PM</option>
+                            <option value="17:00:00">5:00 PM</option>
+                            <option value="18:00:00">6:00 PM</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="p-skills">Skills required</label>
+                        <input type="text" id="p-skills" placeholder="e.g. Python, SQL, Excel">
+                    </div>
+
+                    <div class="field">
+                        <label for="p-skills-learn">Skills they'll learn</label>
+                        <input type="text" id="p-skills-learn" placeholder="e.g. Power BI, A/B Testing">
+                    </div>
+
+                    <div class="field full">
+                        <label for="p-desc">Role description</label>
+                        <textarea id="p-desc" rows="5" placeholder="Describe responsibilities, requirements and what the intern will work on..."></textarea>
+                    </div>
+
+                </div>
+
+                <div style="margin-top:18px;">
+                    <button class="btn btn-primary" type="submit">Publish internship</button>
+                </div>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- APPLICANTS -->
+
+    <section id="tab-applicants" style="display:none;">
+
+        <div class="hr-panel" style="margin-bottom:18px;">
+
+            <label for="applicant-filter"
+                style="font-size:0.84rem; font-weight:600; display:block; margin-bottom:8px;">
+                Filter by posting
+            </label>
+
+            <select id="applicant-filter"
+                style="width:100%; max-width:340px; padding:10px 12px; border-radius:8px; border:1px solid var(--border); background:var(--bg); color:var(--text);">
+                <option value="all">All postings</option>
+            </select>
+
+        </div>
+
+        <div class="hr-panel">
+
+            <div style="display:grid; grid-template-columns:1fr 1fr 1fr auto; gap:12px; padding-bottom:10px; border-bottom:1px solid var(--border); font-size:0.74rem; text-transform:uppercase; letter-spacing:.04em; color:var(--text-muted); font-weight:600;">
+                <span>Candidate</span>
+                <span>Applied for</span>
+                <span>Applied on</span>
+                <span>Stage</span>
+            </div>
+
+            <div id="applicants-list"></div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- ==================== FOOTER ==================== -->
+
+<footer id="site-footer">
+
+    <div class="footer-container">
+
+        <!-- LEFT COLUMN -->
+        <div class="footer-column">
+
+            <h3>ABOUT US</h3>
+
+            <p>
+                InternLink is a student-focused internship platform
+                designed to connect students with meaningful opportunities
+                and simplify their internship journey.
+            </p>
+
+            <div class="footer-navigation">
+                <a href="mission.html">🔗 Mission</a>
+                <a href="vision.html">🔗 Vision</a>
+                <a href="founders.html">🔗 About the Founders</a>
+            </div>
+
+        </div>
+
+        <!-- RIGHT COLUMN -->
+        <div class="footer-column">
+
+            <h3>CONTACT</h3>
+
+            <div class="contact-details">
+                <p>📞 +91 97390 55837</p>
+                <p>📞 +91 96065 18092</p>
+                <a href="contact.html">✉️ Reach Out</a>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 InternLink. All rights reserved.
+    </div>
+
+</footer>
+
+<script src="/app.js"></script>
+
+<!-- ==================== HR DASHBOARD SCRIPT ==================== -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    /* =====================================
+       HR ACCOUNT INFORMATION
+       ===================================== */
+
+    const hrEmail = localStorage.getItem("il-hr-email");
+    const hrCompany = localStorage.getItem("il-hr-company");
+
+    if (!hrEmail || !hrCompany) {
+        alert("HR company information is missing. Please log in again.");
+        window.location.href = "login.html?role=hr";
+        return;
+    }
+
+    const hrCompanyNameEl = document.getElementById("hr-company-name");
+    if (hrCompanyNameEl) hrCompanyNameEl.textContent = hrCompany;
+
+    const hrInfoCompanyEl = document.getElementById("hr-info-company");
+    if (hrInfoCompanyEl) hrInfoCompanyEl.textContent = hrCompany;
+
+    const STAGES = ["Applied", "Shortlisted", "Interview", "Offer", "Rejected"];
+
+    /* =====================================
+       HELPERS
+       ===================================== */
+
+    function escapeHTML(value) {
+        return String(value === null || value === undefined ? "" : value)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
+    }
+
+    // MySQL returns active as 1 / 0 (not true / false)
+    function isActive(posting) {
+        if (posting.active === undefined || posting.active === null) return true;
+        return Boolean(Number(posting.active));
+    }
+
+    /* =====================================
+       TAB SWITCHING
+       ===================================== */
+
+    const tabs = document.querySelectorAll(".hr-tab");
+    const panels = {
+        postings: document.getElementById("tab-postings"),
+        new: document.getElementById("tab-new"),
+        applicants: document.getElementById("tab-applicants")
+    };
+
+    tabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+            tabs.forEach(function (t) { t.classList.remove("active"); });
+            tab.classList.add("active");
+
+            Object.values(panels).forEach(function (panel) {
+                if (panel) panel.style.display = "none";
+            });
+
+            const selected = panels[tab.dataset.tab];
+            if (selected) selected.style.display = "block";
+
+            // Always show fresh data when a tab opens
+            if (tab.dataset.tab === "postings") {
+                renderPostings();
+                loadMyApplicants(false);
+            }
+            if (tab.dataset.tab === "applicants") {
+                loadMyApplicants(true);
+            }
+        });
+    });
+
+    /* =====================================
+       POSTINGS (MySQL)
+       ===================================== */
+
+    let myPostings = [];
+
+    async function loadMyPostings() {
+        try {
+            const response = await fetch(
+                "/api/internships/hr/" + encodeURIComponent(hrEmail),
+                { method: "GET", cache: "no-store" }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(data.error || "Failed to load postings.");
+            }
+
+            myPostings = Array.isArray(data.internships) ? data.internships : [];
+
+        } catch (error) {
+            console.error("❌ Load postings error:", error);
+            myPostings = [];
+        }
+
+        renderPostings();
+        renderStats();
+        renderApplicantFilter();
+    }
+
+    /* =====================================
+       APPLICANTS (MySQL)
+       ===================================== */
+
+    let myApplicants = [];
+    let applicantsSnapshot = null;      // used to skip redrawing when nothing changed
+
+    async function loadMyApplicants(force) {
+        try {
+            // FIX: the server route is /api/auth/applications/hr/:email
+            const response = await fetch(
+                "/api/auth/applications/hr/" + encodeURIComponent(hrEmail),
+                { method: "GET", cache: "no-store" }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(data.error || "Failed to load applicants");
+            }
+
+            const list = Array.isArray(data.applications) ? data.applications : [];
+            const snapshot = JSON.stringify(list);
+            const changed = snapshot !== applicantsSnapshot;
+
+            applicantsSnapshot = snapshot;
+            myApplicants = list;
+
+            if (!changed && !force) return;
+
+        } catch (error) {
+            console.error("❌ Load applicants error:", error);
+
+            // Only show an error if we have nothing to show yet
+            const box = document.getElementById("applicants-list");
+            if (box && applicantsSnapshot === null) {
+                box.innerHTML =
+                    '<div class="empty-state" style="color:var(--danger);">' +
+                    "Couldn't load applicants (" + escapeHTML(error.message) + ").</div>";
+            }
+            return;
+        }
+
+        renderPostings();
+        renderApplicants();
+        renderStats();
+    }
+
+    /* =====================================
+       STATISTICS
+       ===================================== */
+
+    function renderStats() {
+        document.getElementById("hr-active-count").textContent =
+            myPostings.filter(isActive).length;
+
+        document.getElementById("hr-applicant-count").textContent =
+            myApplicants.length;
+
+        document.getElementById("hr-interview-count").textContent =
+            myApplicants.filter(function (a) { return a.status === "Interview"; }).length;
+
+        document.getElementById("hr-offer-count").textContent =
+            myApplicants.filter(function (a) { return a.status === "Offer"; }).length;
+    }
+
+    /* =====================================
+       RENDER POSTINGS
+       ===================================== */
+
+    function renderPostings() {
+        const container = document.getElementById("postings-list");
+        if (!container) return;
+
+        if (myPostings.length === 0) {
+            container.innerHTML = `
+                <div class="hr-panel">
+                    <div class="empty-state">
+                        <h3>No internships posted yet</h3>
+                        <p>Click <strong>Post a new internship</strong> to create your first opening.</p>
+                    </div>
+                </div>`;
+            return;
+        }
+
+        container.innerHTML = myPostings.map(function (p) {
+            // applicant count comes from the database applications
+            const count = myApplicants.filter(function (a) {
+                return String(a.internship_id) === String(p.id);
+            }).length;
+
+            const active = isActive(p);
+
+            return `
+                <div class="posting-card">
+                    <h3>${escapeHTML(p.role || "Internship")}</h3>
+                    <div class="posting-meta">${escapeHTML(p.company || hrCompany)}</div>
+                    <div class="posting-meta">${escapeHTML(p.location || "Location not specified")}</div>
+                    <div class="posting-meta">
+                        ${escapeHTML(p.hours || "Hours not specified")} •
+                        ${escapeHTML(p.duration || "Duration not specified")} •
+                        ${escapeHTML(p.pay || "Unpaid")}
+                    </div>
+                    <div class="posting-meta">${count} applicant${count === 1 ? "" : "s"}</div>
+                    <div style="margin-top:10px;">
+                        <span class="status-pill ${active ? "status-active" : "status-closed"}">
+                            ${active ? "Active" : "Closed"}
+                        </span>
+                    </div>
+                    <div class="posting-actions">
+                        <button type="button" class="btn btn-ghost btn-sm" onclick="togglePosting('${escapeHTML(p.id)}')">
+                            ${active ? "Close" : "Reopen"}
+                        </button>
+                        <button type="button" class="btn btn-ghost btn-sm" onclick="deletePosting('${escapeHTML(p.id)}')">
+                            Delete
+                        </button>
+                    </div>
+                </div>`;
+        }).join("");
+    }
+
+    /* =====================================
+       APPLICANT FILTER
+       ===================================== */
+
+    const applicantFilter = document.getElementById("applicant-filter");
+    applicantFilter.addEventListener("change", renderApplicants);
+
+    function renderApplicantFilter() {
+        const current = applicantFilter.value;
+
+        applicantFilter.innerHTML = '<option value="all">All postings</option>';
+
+        myPostings.forEach(function (p) {
+            const option = document.createElement("option");
+            option.value = p.id;
+            option.textContent = p.role + " (" + p.company + ")";
+            applicantFilter.appendChild(option);
+        });
+
+        if (current && ["all"].concat(myPostings.map(function (p) { return String(p.id); })).includes(current)) {
+            applicantFilter.value = current;
+        }
+    }
+
+    /* =====================================
+       RENDER APPLICANTS
+       ===================================== */
+
+    function renderApplicants() {
+        const list = document.getElementById("applicants-list");
+        if (!list) return;
+
+        let applicants = myApplicants;
+        const filter = applicantFilter.value;
+
+        if (filter !== "all") {
+            applicants = applicants.filter(function (a) {
+                return String(a.internship_id) === String(filter);
+            });
+        }
+
+        if (applicants.length === 0) {
+            list.innerHTML = '<div class="empty-state">No applicants yet.</div>';
+            return;
+        }
+
+        list.innerHTML = applicants.map(function (a) {
+            const date = new Date(a.applied_at);
+            const appliedDate = Number.isNaN(date.getTime()) ? "Unknown" : date.toLocaleDateString();
+
+            const status = a.status || "Applied";
+            const options = STAGES.includes(status) ? STAGES : STAGES.concat([status]);
+
+            const candidate = a.name || ("Student #" + a.student_id);
+
+            const resume = a.resume_link
+                ? '<a href="' + escapeHTML(a.resume_link) + '" target="_blank" rel="noopener" ' +
+                  'style="color:var(--accent); text-decoration:underline;">View resume</a>'
+                : "No resume";
+
+            const company = a.company
+                ? '<br><small style="color:var(--text-muted);">' + escapeHTML(a.company) + "</small>"
+                : "";
+
+            return `
+                <div class="applicant-row">
+
+                    <span>
+                        <strong>${escapeHTML(candidate)}</strong>
+                        <br>
+                        <small style="color:var(--text-muted);">
+                            Phone: ${escapeHTML(a.phone || "Not provided")}
+                        </small>
+                        <br>
+                        <small>${resume}</small>
+                    </span>
+
+                    <span>
+                        ${escapeHTML(a.role || "Internship")}
+                        ${company}
+                    </span>
+
+                    <span>${escapeHTML(appliedDate)}</span>
+
+                    <select onchange="updateApplicantStage(${Number(a.id)}, this.value)">
+                        ${options.map(function (stage) {
+                            return '<option value="' + escapeHTML(stage) + '"' +
+                                   (status === stage ? " selected" : "") + ">" +
+                                   escapeHTML(stage) + "</option>";
+                        }).join("")}
+                    </select>
+
+                </div>
+            `;
+        }).join("");
+    }
+
+    /* =====================================
+       UPDATE APPLICANT STAGE
+       (the student's Tracker reads this same MySQL row)
+       ===================================== */
+
+    window.updateApplicantStage = async function (id, status) {
+        try {
+            // FIX: the server route is PATCH /api/auth/applications/:id
+            const response = await fetch("/api/auth/applications/" + id, {
+                method: "PATCH",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ status: status })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(data.error || "Failed to update application");
+            }
+
+            await loadMyApplicants(true);
+
+        } catch (error) {
+            console.error("❌ Update applicant error:", error);
+            alert(error.message || "Failed to update applicant");
+            await loadMyApplicants(true);      // put the dropdown back to the real status
+        }
+    };
+
+    /* =====================================
+       CLOSE / REOPEN / DELETE POSTING
+       ===================================== */
+
+    window.togglePosting = async function (id) {
+        try {
+            // FIX: ids from MySQL are numbers, the button passes a string
+            const posting = myPostings.find(function (p) { return String(p.id) === String(id); });
+            if (!posting) return;
+
+            const response = await fetch("/api/internships/" + id, {
+                method: "PATCH",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ active: !isActive(posting) })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(data.error || "Failed to update posting.");
+            }
+
+            await loadMyPostings();
+
+        } catch (error) {
+            console.error("Toggle posting error:", error);
+            alert(error.message || "Failed to update posting.");
+        }
+    };
+
+    window.deletePosting = async function (id) {
+        if (!confirm("Delete this internship? This cannot be undone.")) return;
+
+        try {
+            const response = await fetch("/api/internships/" + id, { method: "DELETE" });
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(data.error || "Failed to delete posting.");
+            }
+
+            await loadMyPostings();
+            await loadMyApplicants(true);
+
+        } catch (error) {
+            console.error("Delete posting error:", error);
+            alert(error.message || "Failed to delete posting.");
+        }
+    };
+
+    /* =====================================
+       LOGOUT
+       ===================================== */
+
+    const logoutBtn = document.getElementById("hr-nav-logout-btn");
+    if (logoutBtn) {
+        logoutBtn.addEventListener("click", function () {
+            localStorage.removeItem("il-hr-token");
+            localStorage.removeItem("il-hr-company");
+            localStorage.removeItem("il-hr-email");
+            window.location.href = "login.html?role=hr";
+        });
+    }
+
+    /* =====================================
+       POST INTERNSHIP TO MYSQL
+       ===================================== */
+
+    const form = document.getElementById("form-posting");
+
+    form.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        const role = document.getElementById("p-role").value.trim();
+        const location = document.getElementById("p-location").value.trim();
+        const hours = document.getElementById("p-hours").value.trim();
+        const duration = document.getElementById("p-duration").value.trim();
+        const pay = document.getElementById("p-pay").value.trim();
+
+        const skills = document.getElementById("p-skills").value
+            .split(",")
+            .map(function (s) { return s.trim(); })
+            .filter(Boolean);
+
+        const skillsLearn = document.getElementById("p-skills-learn").value
+            .split(",")
+            .map(function (s) { return s.trim(); })
+            .filter(Boolean);
+
+        const earliestStart = document.getElementById("p-earliest-start").value;
+        const description = document.getElementById("p-desc").value.trim();
+
+        if (!role || !location || !hours || !duration || !pay) {
+            alert("Please fill in all required fields.");
+            return;
+        }
+
+        const submitBtn = form.querySelector('button[type="submit"]');
+
+        if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Publishing...";
+        }
+
+        try {
+            const response = await fetch("/api/internships", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    company: hrCompany,
+                    role: role,
+                    location: location,
+                    hours: hours,
+                    duration: duration,
+                    pay: pay,
+                    skills: skills,
+                    skills_learn: skillsLearn,
+                    earliest_start: earliestStart || null,
+                    description: description || null,
+                    hr_email: hrEmail,
+                    active: 1
+                })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(data.error || data.message || "Failed to post internship.");
+            }
+
+            const success = document.getElementById("success-message");
+            if (success) {
+                success.style.display = "block";
+                success.textContent = "Internship posted successfully!";
+            }
+
+            form.reset();
+            await loadMyPostings();
+
+            setTimeout(function () {
+                const postingsTab = document.querySelector('.hr-tab[data-tab="postings"]');
+                if (postingsTab) postingsTab.click();
+            }, 700);
+
+        } catch (error) {
+            console.error("❌ Internship posting error:", error);
+            alert(error.message || "Failed to post internship.");
+
+        } finally {
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.textContent = "Publish internship";
+            }
+        }
+    });
+
+    /* =====================================
+       INITIAL LOAD
+       ===================================== */
+
+    loadMyPostings();
+    loadMyApplicants(true);
+
+    // Pick up new applications without a page reload
+    setInterval(function () { loadMyApplicants(false); }, 20000);
+});
+</script>
+
+</body>
+</html>

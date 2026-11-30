@@ -1,0 +1,270 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard - InternLink</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #191d20;
+            color: white;
+            padding: 30px;
+        }
+
+        h1 {
+            color: #46b9a5;
+        }
+
+        .box {
+            background: #24292d;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            white-space: pre-wrap;
+            line-height: 1.8;
+        }
+
+        button {
+            background: #46b9a5;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            opacity: 0.8;
+        }
+
+        #status {
+            margin-top: 15px;
+            color: #aaa;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <h1>InternLink Admin Dashboard</h1>
+
+    <button onclick="loadData()">
+        Refresh Data
+    </button>
+
+    <div id="status">
+        Loading...
+    </div>
+
+    <div class="box" id="data">
+        Loading database data...
+    </div>
+ <div class="nav-actions">
+<button class="btn btn-ghost btn-sm logout-btn">Log out</button>
+</div>
+<script>
+
+async function loadData() {
+
+    const dataBox =
+        document.getElementById("data");
+
+    const status =
+        document.getElementById("status");
+
+
+    status.innerText = "Fetching data...";
+
+
+    try {
+
+        const response =
+            await fetch("/api/admin/data");
+
+
+        const data =
+            await response.json();
+
+
+        console.log("ADMIN DATA:", data);
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                data.error ||
+                "Server error"
+            );
+
+        }
+
+
+        let output = "";
+
+
+        output +=
+            "========== INTERNLINK ADMIN ==========\n\n";
+
+
+        output +=
+            "TOTAL USERS: " +
+            (data.totalUsers || 0) +
+            "\n";
+
+
+        output +=
+            "TOTAL APPLICATIONS: " +
+            (data.totalApplications || 0) +
+            "\n";
+
+
+        output +=
+            "TOTAL INTERNSHIPS: " +
+            (data.totalInternships || 0) +
+            "\n\n";
+
+
+        output +=
+            "========== USERS ==========\n\n";
+
+
+        if (
+            data.users &&
+            data.users.length > 0
+        ) {
+
+            data.users.forEach(
+                function(user, index) {
+
+                    output +=
+                        (index + 1) +
+                        ". " +
+                        (user.fullname ||
+                         user.name ||
+                         "Unknown") +
+                        "\n";
+
+                    output +=
+                        "   Email: " +
+                        (user.email || "-") +
+                        "\n";
+
+                    output +=
+                        "   Role: " +
+                        (user.role || "student") +
+                        "\n";
+
+                    output +=
+                        "   Last Login: " +
+                        (user.last_login || "Never") +
+                        "\n\n";
+
+                }
+            );
+
+        }
+
+        else {
+
+            output +=
+                "No users found.\n";
+
+        }
+
+
+        output +=
+            "========== INTERNSHIPS ==========\n\n";
+
+
+        if (
+            data.internships &&
+            data.internships.length > 0
+        ) {
+
+            data.internships.forEach(
+                function(job, index) {
+
+                    output +=
+                        (index + 1) +
+                        ". " +
+                        (job.role ||
+                         job.title ||
+                         "Internship") +
+                        "\n";
+
+                    output +=
+                        "   Company: " +
+                        (job.company || "-") +
+                        "\n";
+
+                    output +=
+                        "   Location: " +
+                        (job.location || "-") +
+                        "\n\n";
+
+                }
+            );
+
+        }
+
+        else {
+
+            output +=
+                "No internships found.\n";
+
+        }
+
+
+        output +=
+            "========== END ==========";
+
+
+        dataBox.innerText =
+            output;
+
+
+        status.innerText =
+            "Data loaded successfully.";
+
+
+    }
+
+    catch(error) {
+
+        console.error(error);
+
+
+        status.innerText =
+            "Error loading data";
+
+
+        dataBox.innerText =
+            "Unable to fetch data.\n\n" +
+            "Error: " +
+            error.message;
+
+    }
+
+}
+
+
+loadData();
+
+</script>
+
+</body>
+
+</html>
+```

@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
+
+<title>About the Founders — InternLink</title>
+
+<link rel="stylesheet" href="/styles.css">
+
+<style>
+
+:root {
+    --bg: #f7f8fc;
+    --card: #ffffff;
+    --text: #202124;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --accent: #244F45;
+    --accent-light: #eeeaff;
+}
+
+body.dark-mode {
+    --bg: #11131a;
+    --card: #1b1e27;
+    --text: #f5f5f5;
+    --muted: #a9adba;
+    --border: #303440;
+    --accent: #244F45;
+    --accent-light: #292444;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+}
+
+.info-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+}
+
+.info-nav-inner {
+    max-width: 1200px;
+    margin: auto;
+    padding: 16px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.info-logo {
+    font-size: 25px;
+    font-weight: 800;
+    color: var(--accent);
+}
+
+.info-nav-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.footer-btn,
+.theme-btn {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    padding: 9px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.footer-btn:hover,
+.theme-btn:hover {
+    background: var(--accent-light);
+    color: var(--accent);
+}
+
+
+/* Hero */
+
+.info-hero {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 90px 25px 60px;
+    text-align: center;
+    box-sizing: border-box;
+
+    display: block;
+}
+
+.hero-tag {
+    display: inline-block;
+    background: var(--accent-light);
+    color: var(--accent);
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-weight: 700;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 6vw, 62px);
+    margin: 20px 0;
+}
+
+.hero h1 span {
+    color: var(--accent);
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+
+/* Founders */
+
+.founders-container {
+    max-width: 1050px;
+    margin: auto;
+    padding: 20px 25px 90px;
+}
+
+.founders-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+
+.founder-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 35px;
+    text-align: center;
+    box-shadow: 0 12px 35px rgba(0,0,0,.05);
+}
+
+
+/* Picture placeholder */
+
+.founder-image {
+
+    width: 170px;
+    height: 170px;
+
+    margin: 0 auto 25px;
+
+    border-radius: 50%;
+
+    border: 3px dashed var(--accent);
+
+    background: var(--accent-light);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    color: var(--accent);
+
+    font-size: 15px;
+
+    font-weight: 700;
+
+}
+
+.founder-card h2 {
+    margin-bottom: 5px;
+}
+
+.founder-role {
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.founder-card p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+
+/* Story */
+
+.story {
+    margin-top: 35px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 40px;
+}
+
+.story h2 {
+    margin-top: 0;
+}
+
+.story p {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+
+/* Footer */
+
+footer {
+    background: #171923;
+    color: white;
+    padding: 55px 25px 25px;
+}
+
+.footer-columns {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+}
+
+.footer-column h3 {
+    margin-top: 0;
+}
+
+.footer-column p {
+    color: #b8bbc7;
+    line-height: 1.7;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.footer-links a {
+    color: #d8d9df;
+    text-decoration: none;
+}
+
+.footer-links a:hover {
+    color: #9b8cff;
+}
+
+.contact-number {
+    margin: 12px 0;
+    color: #d8d9df;
+}
+
+.footer-bottom {
+    max-width: 1100px;
+    margin: 40px auto 0;
+    padding-top: 20px;
+    border-top: 1px solid #30323d;
+    text-align: center;
+    color: #999dab;
+}
+
+@media(max-width:750px) {
+
+    .founders-grid,
+    .footer-columns {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="nav-inner">
+    <!-- Brand/Logo -->
+    <div class="brand">
+      <span class="brand-mark">IL</span>
+      InternLink
+    </div>
+
+        <div class="info-nav-actions">
+
+           <button
+    type="button"
+    class="footer-btn"
+    onclick="if (history.length > 1) { history.back(); } else { location.href = 'homepage.html'; }">
+    ← Go Back
+</button>
+
+            <button
+                class="theme-btn"
+                id="theme-toggle"
+                onclick="toggleTheme()">
+                🌙
+            </button>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<section class="info-hero">
+
+    <div class="hero-tag">
+        MEET THE FOUNDERS
+    </div>
+
+    <h1>
+        The People Behind<br>
+        <span>InternLink.</span>
+    </h1>
+
+    <p>
+        InternLink was created with the idea of making the internship
+        journey easier, more organized and more meaningful for students.
+    </p>
+
+</section>
+
+
+<main class="founders-container">
+
+
+    <section class="founders-grid">
+
+
+        <!-- FOUNDER 1 -->
+
+        <div class="founder-card">
+
+           
+                <img
+    src="founder1.jpeg"
+    class="founder-image"
+    alt="Founder 1"
+>
+            
+
+            <h2>Maria Ankitha Louis</h2>
+
+            <div class="founder-role">
+                Co-Founder
+            </div>
+
+            <p>
+                Passionate about technology, innovation and creating
+                solutions that make student life easier.
+            </p>
+
+        </div>
+
+
+        <!-- FOUNDER 2 -->
+
+        <div class="founder-card">
+
+            
+                <img
+    src="founder2.jpeg"
+    class="founder-image"
+    alt="Founder 2"
+>
+           
+
+            <h2>Maria Thomas</h2>
+
+            <div class="founder-role">
+                Co-Founder
+            </div>
+
+            <p>
+                Driven by the idea of connecting students with opportunities
+                that help them learn, grow and build their careers.
+            </p>
+
+        </div>
+
+
+    </section>
+
+
+    <section class="story">
+
+        <h2>Why We Built InternLink</h2>
+
+        <p>
+            Finding the right internship can often be overwhelming.
+            Students may have to search through multiple platforms,
+            keep track of applications manually and struggle to find
+            opportunities that match their skills.
+        </p>
+
+        <p>
+            InternLink was created to bring these experiences together
+            in one student-friendly platform. Our goal is to make the
+            process clearer, more organized and easier to navigate.
+        </p>
+
+        <p>
+            We believe that every student deserves the opportunity to
+            gain practical experience and take confident steps toward
+            their professional future.
+        </p>
+
+    </section>
+
+
+</main>
+
+
+<footer id="site-footer">
+
+    <div class="footer-columns">
+
+        <div class="footer-column">
+
+            <h3>About Us</h3>
+
+            <p>
+                InternLink is a student-focused internship platform
+                designed to connect students with opportunities and
+                simplify their internship journey.
+            </p>
+
+            <div class="footer-links">
+
+                <a href="mission.html">🔗 Mission</a>
+
+                <a href="vision.html">🔗 Vision</a>
+
+                <a href="founders.html">
+                    🔗 About the Founders
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h3>Contact</h3>
+
+            <div class="contact-number">
+                📞 +91 97390 55837
+            </div>
+
+            <div class="contact-number">
+                📞 +91 96065 18092
+            </div>
+
+            <div class="footer-links">
+
+                <a href="contact.html">
+                    ✉️ Reach Out
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+        © 2026 InternLink. All rights reserved.
+    </div>
+
+</footer>
+
+
+<script>
+
+function toggleTheme() {
+
+    document.body.classList.toggle("dark-mode");
+
+    const dark =
+        document.body.classList.contains("dark-mode");
+
+    localStorage.setItem(
+        "internlink-theme",
+        dark ? "dark" : "light"
+    );
+
+    document.getElementById("theme-toggle").textContent =
+        dark ? "☀️" : "🌙";
+}
+
+
+(function() {
+
+    if (
+        localStorage.getItem("internlink-theme") === "dark"
+    ) {
+
+        document.body.classList.add("dark-mode");
+
+        document.getElementById("theme-toggle").textContent =
+            "☀️";
+
+    }
+
+})();
+
+</script>
+
+</body>
+</html>
