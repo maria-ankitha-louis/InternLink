@@ -66,6 +66,7 @@ Developed as an academic project.
 ## Author
 
 Maria Ankitha Louis
+Maria Thomas
 
 ## Screenshots
 
